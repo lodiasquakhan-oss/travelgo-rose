@@ -1,0 +1,18 @@
+[Unit]
+Description=TravelGo Rose web application
+After=network.target
+
+[Service]
+Type=simple
+User=ec2-user
+Group=ec2-user
+WorkingDirectory=/opt/travelgo-rose
+EnvironmentFile=/etc/travelgo-rose.env
+ExecStart=/usr/bin/npx tsx server.ts
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
